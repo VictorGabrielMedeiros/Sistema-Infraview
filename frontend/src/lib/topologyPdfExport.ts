@@ -85,7 +85,7 @@ export async function exportTopologyToPdf({
   pdf.setTextColor(255, 255, 255)
   pdf.setFont("helvetica", "bold")
   pdf.setFontSize(14)
-  pdf.text("Topologia de Rede — InfraView", margin, 10)
+  pdf.text("Topologia de Rede — Network Mapper (Alfa 2.0.1)", margin, 10)
 
   const nowStr = new Date().toLocaleString("pt-BR")
   pdf.setFont("helvetica", "normal")

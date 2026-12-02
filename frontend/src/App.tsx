@@ -6,6 +6,7 @@ import { DashboardPage } from "@/pages/DashboardPage"
 import { DevicesPage } from "@/pages/DevicesPage"
 import { DiscoveryPage } from "@/pages/DiscoveryPage"
 import { SettingsPage } from "@/pages/SettingsPage"
+import { ToolsPage } from "@/pages/ToolsPage"
 import { TopologyPage } from "@/pages/TopologyPage"
 
 const queryClient = new QueryClient({
@@ -24,6 +25,7 @@ function App() {
               <Route path="topology" element={<TopologyPage />} />
               <Route path="devices" element={<DevicesPage />} />
               <Route path="discovery" element={<DiscoveryPage />} />
+              <Route path="tools" element={<ToolsPage />} />
               <Route path="settings" element={<SettingsPage />} />
             </Route>
           </Routes>

@@ -19,15 +19,18 @@ import { fetchMetrics } from "@/lib/api"
 import { useTheme } from "@/lib/theme"
 
 const TYPE_COLORS: Record<string, string> = {
-  switch: "#10b981",
-  router: "#3b82f6",
-  printer: "#f97316",
-  server: "#8b5cf6",
-  computer: "#06b6d4",
-  phone: "#ec4899",
-  access_point: "#14b8a6",
-  firewall: "#ef4444",
-  unknown: "#64748b",
+  switch: "#0ea5e9",
+  router: "#1d4ed8",
+  firewall: "#0f766e",
+  access_point: "#06b6d4",
+  server: "#4f46e5",
+  computer: "#38bdf8",
+  phone: "#2563eb",
+  tablet: "#0284c7",
+  printer: "#64748b",
+  tv: "#3b82f6",
+  camera: "#0891b2",
+  unknown: "#94a3b8",
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -36,9 +39,12 @@ const TYPE_LABELS: Record<string, string> = {
   printer: "Impressora",
   server: "Servidor",
   computer: "Computador",
-  phone: "Telefone IP",
+  phone: "Smartphone / Tel.",
+  tablet: "Tablet",
   access_point: "Access Point",
   firewall: "Firewall",
+  tv: "Televisão",
+  camera: "Câmera IP",
   unknown: "Outros",
 }
 

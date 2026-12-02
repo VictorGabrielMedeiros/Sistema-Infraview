@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./data/network.db"
     snmp_community: str = "public"
     cors_origins: str = "http://localhost:3000"
-    app_name: str = "InfraView"
-    app_version: str = "1.2.0"
+    app_name: str = "Network Mapper"
+    app_version: str = "Alfa 2.0.1"
     ping_enabled: bool = True
     ping_timeout_sec: int = 1
     scan_subnet: str | None = None

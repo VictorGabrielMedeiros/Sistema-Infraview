@@ -12,6 +12,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/topology": "Topologia",
   "/devices": "Dispositivos",
   "/discovery": "Descobertas",
+  "/tools": "Ferramentas",
   "/settings": "Configurações",
 }
 
@@ -54,7 +55,7 @@ export function AppLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <AppHeader
           onMenuOpen={() => setMobileOpen(true)}
-          title={PAGE_TITLES[location.pathname] ?? "InfraView"}
+          title={PAGE_TITLES[location.pathname] ?? "Network Mapper"}
         />
         <main className="flex-1 overflow-auto p-3.5 sm:p-6">
           <Outlet />

@@ -9,8 +9,8 @@ import {
   PanelLeftOpen,
   Server,
   Settings,
+  Wrench,
   X,
-  Radio,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -19,6 +19,7 @@ const nav = [
   { to: "/topology", label: "Topologia", icon: Map },
   { to: "/devices", label: "Dispositivos", icon: Server },
   { to: "/discovery", label: "Descobertas", icon: Activity },
+  { to: "/tools", label: "Ferramentas", icon: Wrench },
   { to: "/settings", label: "Configurações", icon: Settings },
 ]
 
@@ -41,7 +42,7 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
       {/* Mobile Backdrop */}
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs transition-opacity duration-200 lg:hidden",
           mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         )}
         onClick={onMobileClose}
@@ -51,7 +52,7 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
       <aside
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-200 ease-in-out",
-          "border-slate-800/80 bg-slate-950 text-slate-100 shadow-xl lg:shadow-none",
+          "border-[#162238] bg-[#08101e] text-slate-200",
           "w-72 max-w-[85vw] lg:static lg:z-auto lg:max-w-none lg:shrink-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
           collapsed ? "lg:w-[4.5rem]" : "lg:w-64"
@@ -60,31 +61,24 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
         {/* Brand Header */}
         <div
           className={cn(
-            "shrink-0 border-b border-slate-800/80",
+            "shrink-0 border-b border-[#162238]",
             collapsed
               ? "flex flex-col items-center gap-2 px-2 py-3.5"
               : "flex items-center justify-between px-4 py-4"
           )}
         >
           <div className={cn("flex min-w-0 items-center gap-3", collapsed && "lg:justify-center")}>
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 shadow-md shadow-blue-500/20">
-              <Network className="h-5 w-5 text-white" />
-              <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-500" />
-              </span>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-[#0d1c33] text-cyan-400">
+              <Network className="h-5 w-5" />
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <h1 className="truncate text-base font-bold tracking-tight text-white">
-                    InfraView
-                  </h1>
-                  <span className="rounded-md bg-blue-500/20 px-1.5 py-0.2 text-[10px] font-semibold text-blue-400 border border-blue-500/30">
-                    PRO
-                  </span>
-                </div>
-                <p className="truncate text-xs text-slate-400 font-medium">Network Intelligence</p>
+                <h1 className="truncate text-sm font-bold tracking-tight text-white">
+                  Network Mapper
+                </h1>
+                <p className="truncate text-[11px] font-medium text-cyan-400">
+                  Alfa 2.0.1
+                </p>
               </div>
             )}
           </div>
@@ -94,7 +88,7 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
             type="button"
             onClick={onToggleCollapsed}
             className={cn(
-              "rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-900 hover:text-slate-100",
+              "rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-[#112038] hover:text-cyan-300",
               collapsed ? "hidden w-full justify-center lg:flex" : "hidden lg:flex"
             )}
             aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
@@ -111,7 +105,7 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
           <button
             type="button"
             onClick={onMobileClose}
-            className="rounded-xl p-2 text-slate-400 hover:bg-slate-900 hover:text-white lg:hidden"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-[#112038] hover:text-white lg:hidden"
             aria-label="Fechar menu"
           >
             <X className="h-5 w-5" />
@@ -119,7 +113,7 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1.5 overflow-y-auto p-2.5 lg:p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-2.5 lg:p-3">
           {nav.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -127,33 +121,36 @@ export function Sidebar({ mobileOpen, onMobileClose, collapsed, onToggleCollapse
               title={collapsed ? label : undefined}
               className={({ isActive }) =>
                 cn(
-                  "group relative flex items-center rounded-xl text-sm font-medium transition-all duration-150",
+                  "group relative flex items-center rounded-lg text-sm font-medium transition-colors duration-150",
                   collapsed
                     ? "justify-center px-2 py-3 lg:py-2.5"
                     : "gap-3 px-3 py-2.5",
                   isActive
-                    ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md shadow-blue-600/25 font-semibold"
-                    : "text-slate-400 hover:bg-slate-900/90 hover:text-slate-100"
+                    ? "bg-[#122645] text-cyan-300 border-l-2 border-cyan-400 font-semibold"
+                    : "text-slate-400 hover:bg-[#0e1b30] hover:text-slate-100"
                 )
               }
             >
-              <Icon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
-              {!collapsed && <span>{label}</span>}
+              <Icon className="h-4 w-4 shrink-0" />
+              {!collapsed ? (
+                <span>{label}</span>
+              ) : (
+                <span className="pointer-events-none fixed left-[4.75rem] z-50 hidden whitespace-nowrap rounded-md border border-[#1e3354] bg-[#0b1526] px-2.5 py-1 text-xs font-medium text-slate-100 opacity-0 shadow-md transition-opacity group-hover:opacity-100 lg:block">
+                  {label}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        {/* Bottom Platform Status Card (Desktop when not collapsed) */}
+        {/* Bottom Version Footer */}
         {!collapsed && (
-          <div className="p-3 border-t border-slate-850">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 shadow-inner">
-              <div className="flex items-center gap-2">
-                <Radio className="h-3.5 w-3.5 text-emerald-400 animate-pulse" />
-                <span className="text-xs font-semibold text-slate-200">Varredor Ativo</span>
-              </div>
-              <p className="mt-1 text-[11px] text-slate-400 leading-tight">
-                NetBIOS, LLDP, ARP, Ping e SNMP operando em tempo real.
-              </p>
+          <div className="border-t border-[#162238] px-4 py-3 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold text-slate-300">Infraestrutura L2/L3</span>
+              <span className="rounded bg-[#112038] px-1.5 py-0.5 font-mono text-[10px] text-cyan-400 border border-[#1d3557]">
+                v2.0.1
+              </span>
             </div>
           </div>
         )}

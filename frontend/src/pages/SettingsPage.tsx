@@ -46,8 +46,8 @@ export function SettingsPage() {
           <CardTitle>Aplicação</CardTitle>
         </CardHeader>
         <CardContent className="space-y-1">
-          <InfoRow label="Nome da Plataforma" value={health.data?.app ?? "InfraView"} />
-          <InfoRow label="Versão do Sistema" value={health.data?.version ?? "—"} />
+          <InfoRow label="Nome da Plataforma" value={health.data?.app ?? "Network Mapper"} />
+          <InfoRow label="Versão do Sistema" value={health.data?.version ?? "Alfa 2.0.1"} />
           <InfoRow
             label="Status da API FastAPI"
             value={health.data?.status === "ok" ? "Online (Ativo)" : "Offline"}
@@ -105,7 +105,7 @@ export function SettingsPage() {
           <div className="space-y-1">
             <p className="font-semibold">Servidor de Produção</p>
             <p className="text-xs sm:text-sm text-blue-800 dark:text-blue-300 leading-relaxed">
-              Para mapeamento completo da topologia L2/L3 (switches, roteadores e computadores), instale o InfraView em um servidor Linux conectado fisicamente à rede local. Requer lldpd, iproute2 e rotas ativas na LAN monitorada.
+              Para mapeamento completo da topologia L2/L3 (switches, roteadores e computadores), instale o Network Mapper em um servidor Linux conectado fisicamente à rede local. Requer lldpd, iproute2 e rotas ativas na LAN monitorada.
             </p>
           </div>
         </CardContent>
