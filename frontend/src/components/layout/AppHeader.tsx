@@ -1,5 +1,4 @@
 import { Menu, Network } from "lucide-react"
-import { ThemeToggle } from "@/components/ThemeToggle"
 
 interface AppHeaderProps {
   onMenuOpen: () => void
@@ -45,12 +44,10 @@ export function AppHeader({ onMenuOpen, title = "Dashboard" }: AppHeaderProps) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-[#1c2c47] dark:bg-[#0d1a2f] dark:text-cyan-400">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
           <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
           Alfa 2.0.1
         </span>
-
-        <ThemeToggle />
       </div>
     </header>
   )

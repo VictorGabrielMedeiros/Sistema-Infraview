@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router-dom"
 import { Toaster } from "sonner"
 import { AppHeader } from "./AppHeader"
 import { Sidebar } from "./Sidebar"
-import { useTheme } from "@/lib/theme"
 
 const STORAGE_KEY = "infraview-sidebar-collapsed"
 
@@ -25,7 +24,6 @@ function readCollapsed(): boolean {
 }
 
 export function AppLayout() {
-  const { resolvedTheme } = useTheme()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const location = useLocation()
@@ -62,7 +60,7 @@ export function AppLayout() {
         </main>
       </div>
       <Toaster
-        theme={resolvedTheme}
+        theme="light"
         position="top-center"
         richColors
         closeButton

@@ -16,7 +16,6 @@ import { DiscoveryButton } from "@/components/DiscoveryButton"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { fetchMetrics } from "@/lib/api"
-import { useTheme } from "@/lib/theme"
 
 const TYPE_COLORS: Record<string, string> = {
   switch: "#0ea5e9",
@@ -49,8 +48,7 @@ const TYPE_LABELS: Record<string, string> = {
 }
 
 export function DashboardPage() {
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
+  const isDark = false
   const { data, isLoading } = useQuery({ queryKey: ["metrics"], queryFn: fetchMetrics })
 
   const typeData = Object.entries(data?.devices_by_type ?? {}).map(([name, value]) => ({

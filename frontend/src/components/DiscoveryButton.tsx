@@ -31,7 +31,7 @@ export function DiscoveryButton({ className }: { className?: string }) {
   return (
     <Button
       className={cn(
-        "w-full sm:w-auto gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 active:scale-98 font-semibold",
+        "w-full sm:w-auto shrink-0 whitespace-nowrap gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 active:scale-98 font-semibold",
         className
       )}
       onClick={() => mutation.mutate()}

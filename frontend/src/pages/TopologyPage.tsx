@@ -71,7 +71,6 @@ import {
   type TopologyNode,
   type SnapshotSummary,
 } from "@/lib/api"
-import { useTheme } from "@/lib/theme"
 import { buildOrganizedTopology } from "@/lib/topologyOrganizer"
 import { cn } from "@/lib/utils"
 
@@ -167,8 +166,6 @@ function toFlowNodes(apiNodes: TopologyNode[], searchFilter: string): Node[] {
 
 export function TopologyPage() {
   const queryClient = useQueryClient()
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
 
   const [selectedSnapshotId, setSelectedSnapshotId] = useState<string>("live")
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -340,7 +337,7 @@ export function TopologyPage() {
         filtered.nodes,
         filtered.edges,
         searchQuery,
-        isDark,
+        false,
       )
       setNodes(organized.nodes)
       setEdges(organized.edges)
@@ -361,14 +358,14 @@ export function TopologyPage() {
       type: "smoothstep",
       animated: true,
       style: { stroke: "#3b82f6", strokeWidth: 2 },
-      labelStyle: { fontSize: 10, fill: isDark ? "#94a3b8" : "#475569", fontWeight: 600 },
-      labelBgStyle: { fill: isDark ? "#0f172a" : "#ffffff", fillOpacity: 0.95 },
+      labelStyle: { fontSize: 10, fill: "#475569", fontWeight: 600 },
+      labelBgStyle: { fill: "#ffffff", fillOpacity: 0.95 },
       labelBgPadding: [6, 4] as [number, number],
       labelBgBorderRadius: 6,
     }))
     setNodes(layoutElements(flowNodes, flowEdges, direction))
     setEdges(flowEdges)
-  }, [filtered, searchQuery, direction, layoutMode, organizeTick, isDark, rfInstance, setNodes, setEdges])
+  }, [filtered, searchQuery, direction, layoutMode, organizeTick, rfInstance, setNodes, setEdges])
 
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {
     if (node.type === "segmentGroup") return
@@ -424,7 +421,7 @@ export function TopologyPage() {
         deviceCount: currentData.nodes.length,
         edgeCount: currentData.edges.length,
         isOrganized: layoutMode === "organized",
-        isDark,
+        isDark: false,
       })
       toast.success("PDF da topologia exportado com sucesso!")
     } catch (err) {
@@ -432,7 +429,7 @@ export function TopologyPage() {
     } finally {
       setIsExportingPdf(false)
     }
-  }, [nodes, selectedSnapshotId, snapshotsQuery.data, currentData, layoutMode, isDark])
+  }, [nodes, selectedSnapshotId, snapshotsQuery.data, currentData, layoutMode])
 
   const cancelEdit = useCallback(() => {
     setIsEditing(false)
@@ -483,21 +480,28 @@ export function TopologyPage() {
             : `Histórico: ${activeSnapshotMeta?.name || "Rede Salva"} (${currentData.nodes.length} disp. · ${currentData.edges.length} conexões)`
         }
       >
+        <DiscoveryButton />
+      </PageHeader>
+
+      {/* Barra de Ações da Topologia */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-2xs">
         <div className="flex flex-wrap items-center gap-2">
           {/* Seletor de Rede / Histórico */}
-          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Rede:</span>
+          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1">
+            <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Rede:
+            </span>
             <select
               value={selectedSnapshotId}
               onChange={(e) => setSelectedSnapshotId(e.target.value)}
-              className="h-8 rounded-lg border-0 bg-transparent pr-2 text-xs font-semibold text-slate-800 dark:text-slate-200 outline-none cursor-pointer"
+              className="h-7 max-w-[200px] sm:max-w-[260px] rounded-md border-0 bg-transparent pr-2 text-xs font-semibold text-slate-800 outline-none cursor-pointer"
             >
               <option value="live">● Rede Ao Vivo (Ativa)</option>
               {snapshotsQuery.data && snapshotsQuery.data.length > 0 && (
                 <optgroup label="Histórico de Redes Salvas">
                   {snapshotsQuery.data.map((s) => (
                     <option key={s.id} value={s.id}>
-                      📁 {s.name} ({s.device_count} disp. • {new Date(s.created_at).toLocaleDateString("pt-BR")})
+                      {s.name} ({s.device_count} disp. • {new Date(s.created_at).toLocaleDateString("pt-BR")})
                     </option>
                   ))}
                 </optgroup>
@@ -515,11 +519,11 @@ export function TopologyPage() {
               )
               setIsSaveModalOpen(true)
             }}
-            className="h-9 gap-1.5 bg-white text-xs font-medium text-slate-700 shadow-xs hover:border-blue-400 hover:text-blue-600"
+            className="h-9 shrink-0 whitespace-nowrap gap-1.5 bg-white text-xs font-medium text-slate-700 hover:border-blue-400 hover:text-blue-600"
             title="Salvar esta rede no histórico com um nome personalizado"
           >
-            <BookmarkPlus className="h-3.5 w-3.5 text-blue-600" />
-            <span className="hidden sm:inline">Salvar Rede</span>
+            <BookmarkPlus className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+            <span>Salvar Rede</span>
           </Button>
 
           {/* Histórico de Redes */}
@@ -527,13 +531,15 @@ export function TopologyPage() {
             variant="outline"
             size="sm"
             onClick={() => setIsHistoryModalOpen(true)}
-            className="h-9 gap-1.5 bg-white text-xs font-medium text-slate-700 shadow-xs hover:border-slate-400"
+            className="h-9 shrink-0 whitespace-nowrap gap-1.5 bg-white text-xs font-medium text-slate-700 hover:border-slate-400"
             title="Gerenciar e ver histórico de topologias salvas"
           >
-            <History className="h-3.5 w-3.5 text-slate-600" />
-            <span className="hidden sm:inline">Histórico ({snapshotsQuery.data?.length ?? 0})</span>
+            <History className="h-3.5 w-3.5 shrink-0 text-slate-600" />
+            <span>Histórico ({snapshotsQuery.data?.length ?? 0})</span>
           </Button>
+        </div>
 
+        <div className="flex flex-wrap items-center gap-2">
           {/* Organizar Topologia (Segmentação Automática) */}
           <Button
             variant={layoutMode === "organized" ? "default" : "outline"}
@@ -541,14 +547,14 @@ export function TopologyPage() {
             onClick={handleOrganizeTopology}
             disabled={isEmpty}
             className={cn(
-              "h-9 gap-1.5 text-xs font-medium shadow-xs",
+              "h-9 shrink-0 whitespace-nowrap gap-1.5 text-xs font-medium",
               layoutMode === "organized"
-                ? "bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:hover:bg-emerald-700 dark:text-white"
+                ? "bg-emerald-600 hover:bg-emerald-700 text-white"
                 : "bg-white text-slate-700 hover:border-emerald-400 hover:text-emerald-700",
             )}
             title="Organiza os dispositivos em segmentos visuais (Infraestrutura, Finais, Não identificados)"
           >
-            <LayoutGrid className="h-3.5 w-3.5" />
+            <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
             <span>Organizar Topologia</span>
           </Button>
 
@@ -557,11 +563,11 @@ export function TopologyPage() {
               variant="ghost"
               size="sm"
               onClick={() => setLayoutMode("dagre")}
-              className="h-9 gap-1 text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              className="h-9 shrink-0 whitespace-nowrap gap-1 text-xs text-slate-600 hover:text-slate-900"
               title="Voltar ao layout hierárquico padrão"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">Padrão</span>
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+              <span>Padrão</span>
             </Button>
           )}
 
@@ -571,20 +577,18 @@ export function TopologyPage() {
             size="sm"
             onClick={handleExportPdf}
             disabled={isEmpty || isExportingPdf}
-            className="h-9 gap-1.5 bg-white text-xs font-medium text-slate-700 shadow-xs hover:border-rose-400 hover:text-rose-600"
+            className="h-9 shrink-0 whitespace-nowrap gap-1.5 bg-white text-xs font-medium text-slate-700 hover:border-rose-400 hover:text-rose-600"
             title="Exportar a topologia completa para arquivo PDF"
           >
             {isExportingPdf ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-rose-600" />
+              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-rose-600" />
             ) : (
-              <FileDown className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+              <FileDown className="h-3.5 w-3.5 shrink-0 text-rose-600" />
             )}
             <span>Exportar PDF</span>
           </Button>
-
-          <DiscoveryButton />
         </div>
-      </PageHeader>
+      </div>
 
       {/* Banner de Visualização Histórica */}
       {selectedSnapshotId !== "live" && activeSnapshotMeta && (
@@ -680,32 +684,32 @@ export function TopologyPage() {
             minZoom={0.1}
             maxZoom={2}
           >
-            <Background gap={22} color={isDark ? "#1e293b" : "#cbd5e1"} />
-            <Controls className="!bottom-3 !left-3 sm:!bottom-4 sm:!left-4 shadow-md rounded-xl overflow-hidden dark:!bg-slate-900 dark:!border-slate-800 dark:!fill-slate-200" />
+            <Background gap={22} color="#cbd5e1" />
+            <Controls className="!bottom-3 !left-3 sm:!bottom-4 sm:!left-4 shadow-md rounded-xl overflow-hidden" />
             <MiniMap
-              className="!hidden sm:!block !rounded-xl !overflow-hidden !border-slate-200 !shadow-md dark:!border-slate-800 dark:!bg-slate-900"
-              maskColor={isDark ? "rgba(15, 23, 42, 0.75)" : "rgba(240, 240, 240, 0.6)"}
-              nodeColor={isDark ? "#3b82f6" : "#64748b"}
+              className="!hidden sm:!block !rounded-xl !overflow-hidden !border-slate-200 !shadow-md"
+              maskColor="rgba(240, 240, 240, 0.6)"
+              nodeColor="#64748b"
               nodeStrokeWidth={3}
               zoomable
               pannable
             />
 
             {/* Top Toolbar: Search + Direction Toggle + Fullscreen */}
-            <Panel position="top-right" className="m-3 flex items-center gap-2">
-              <div className="relative flex items-center rounded-xl border border-slate-200 bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
-                <Search className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 mr-1.5" />
+            <Panel position="top-right" className="m-2.5 mt-14 sm:mt-2.5 flex items-center gap-1.5 whitespace-nowrap">
+              <div className="relative flex items-center rounded-xl border border-slate-200 bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-sm">
+                <Search className="h-3.5 w-3.5 shrink-0 text-slate-400 mr-1.5" />
                 <input
                   type="text"
-                  placeholder="Buscar máquina (ex: VICTOR-TI, IP)..."
+                  placeholder="Buscar máquina ou IP..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-44 sm:w-56 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none bg-transparent"
+                  className="w-36 sm:w-52 text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="p-0.5 text-slate-400 hover:text-slate-600"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -716,18 +720,18 @@ export function TopologyPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setDirection((d) => (d === "TB" ? "LR" : "TB"))}
-                className="h-9 gap-1.5 bg-white/95 dark:bg-slate-900/95 shadow-sm text-xs backdrop-blur-sm"
+                className="h-9 shrink-0 whitespace-nowrap gap-1.5 bg-white/95 shadow-sm text-xs backdrop-blur-sm"
                 title={`Orientação atual: ${direction === "TB" ? "Vertical" : "Horizontal"}`}
               >
                 {direction === "TB" ? (
                   <>
-                    <ArrowDownUp className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Vertical</span>
+                    <ArrowDownUp className="h-3.5 w-3.5 shrink-0" />
+                    <span className="hidden md:inline">Vertical</span>
                   </>
                 ) : (
                   <>
-                    <ArrowLeftRight className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Horizontal</span>
+                    <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" />
+                    <span className="hidden md:inline">Horizontal</span>
                   </>
                 )}
               </Button>
@@ -736,7 +740,7 @@ export function TopologyPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsFullscreen((f) => !f)}
-                className="h-9 w-9 p-0 bg-white/95 dark:bg-slate-900/95 shadow-sm backdrop-blur-sm text-slate-600 dark:text-slate-300"
+                className="h-9 w-9 shrink-0 p-0 bg-white/95 shadow-sm backdrop-blur-sm text-slate-600"
                 title={isFullscreen ? "Sair da tela cheia" : "Tela cheia"}
               >
                 {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -746,9 +750,9 @@ export function TopologyPage() {
             {/* Category Filter Pills on Top Left */}
             <Panel
               position="top-left"
-              className="m-3 max-w-[calc(100%-8rem)] overflow-x-auto rounded-xl border border-slate-200/90 bg-white/95 p-1.5 shadow-md backdrop-blur-sm sm:max-w-xl dark:border-slate-800 dark:bg-slate-900/95"
+              className="m-2.5 max-w-[calc(100%-1.25rem)] overflow-x-auto rounded-xl border border-slate-200/90 bg-white/95 p-1.5 shadow-md backdrop-blur-sm sm:max-w-[calc(100%-22rem)] lg:max-w-[calc(100%-26rem)]"
             >
-              <div className="flex items-center gap-1">
+              <div className="flex flex-nowrap items-center gap-1">
                 <Filter className="hidden h-3.5 w-3.5 shrink-0 text-slate-400 sm:block ml-1" />
                 {TYPE_FILTERS.map((t) => {
                   const count = typeCounts[t] ?? 0
@@ -759,10 +763,10 @@ export function TopologyPage() {
                       type="button"
                       onClick={() => setTypeFilter(t)}
                       className={cn(
-                        "flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150",
+                        "flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150",
                         typeFilter === t
-                          ? "bg-slate-900 text-white dark:bg-blue-600 dark:text-white shadow-xs"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200",
+                          ? "bg-slate-900 text-white shadow-xs"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
                       )}
                     >
                       <span>{TYPE_FILTER_LABELS[t] ?? t}</span>
@@ -770,8 +774,8 @@ export function TopologyPage() {
                         className={cn(
                           "rounded-full px-1.5 py-0.2 text-[10px]",
                           typeFilter === t
-                            ? "bg-slate-700 dark:bg-blue-700 text-white"
-                            : "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300",
+                            ? "bg-slate-700 text-white"
+                            : "bg-slate-200 text-slate-700",
                         )}
                       >
                         {count}

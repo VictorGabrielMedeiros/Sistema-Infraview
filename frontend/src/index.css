@@ -1,14 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 body {
   @apply bg-[#f3f6fb] text-slate-900 antialiased transition-colors duration-200;
   min-height: 100vh;
-}
-
-html.dark body {
-  @apply bg-[#070d19] text-slate-100;
 }
 
 #root {
